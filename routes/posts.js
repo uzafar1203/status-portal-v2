@@ -12,6 +12,8 @@ const FEED_LIMIT = " ORDER BY created_at DESC LIMIT 50";
 
 // GET /api/feed : public feed, everyone can read it
 router.get("/api/feed", (req, res) => {
+  // FEED_LIMIT is a constant, no user input reaches this query
+  // nosemgrep: sql-string-concat
   const posts = db.prepare(
     "SELECT p.id, p.text, p.image, p.created_at, u.username " +
     "FROM posts p JOIN users u ON u.id = p.author_id " +
