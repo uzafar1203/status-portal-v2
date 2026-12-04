@@ -9,9 +9,8 @@ router.post("/api/login", (req, res) => {
   const { username, password } = req.body;
 
   const user = db.prepare(
-    "SELECT id, username, role FROM users WHERE username = '" + username +
-    "' AND password = '" + password + "'"
-  ).get();
+    "SELECT id, username, role FROM users WHERE username = ? AND password = ?"
+  ).get(username, password);
 
   if (!user) {
     return res.status(401).json({ error: "Invalid username or password" });
