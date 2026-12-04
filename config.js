@@ -13,7 +13,7 @@ module.exports = {
   email: {
     apiUrl: "https://api.sendgrid.com/v3/mail/send",
     sender: "no-reply@campuspulse.example",
-    apiKey: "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"
+    apiKey: process.env.EMAIL_API_KEY
   },
 
   // Host used by the moderator health check
